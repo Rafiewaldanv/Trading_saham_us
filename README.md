@@ -65,30 +65,46 @@ flowchart LR
 ```text
 app-trading-US/
 |-- rust-market-engine/
+|   |-- Cargo.lock                  # Lockfile dependensi Rust
 |   |-- Cargo.toml
 |   |-- config.toml                 # Nama ENV & konfigurasi engine (tanpa API key asli)
 |   |-- src/
 |   |   |-- main.rs                 # Loader .env, heartbeat 60s WIB, graceful shutdown
+|   |   |-- lib.rs                  # Entrypoint library rust-market-engine
 |   |   |-- config.rs               # Parser konfigurasi & validasi ENV
+|   |   |-- state.rs                # State pasar bersama (MarketState)
+|   |   |-- engine/
+|   |   |   |-- mod.rs              # Orkestrasi SymbolEngine
+|   |   |   |-- events.rs           # Definisi SignalPayload & event sinyal
+|   |   |   |-- fibonacci.rs        # Perhitungan Fibonacci retracement
+|   |   |   |-- indicators.rs       # Indikator teknikal (MA, RSI, dll.)
+|   |   |   |-- scorer.rs           # Penilaian & klasifikasi Grade sinyal
+|   |   |   |-- structure.rs        # Analisis struktur harga
+|   |   |   `-- window.rs           # Struktur Candle & window historis
 |   |   |-- feed/
+|   |   |   |-- mod.rs              # Trait MarketFeedAdapter
 |   |   |   |-- alpaca.rs           # Adapter Alpaca IEX, BarAggregator15m, DailyBarTracker
 |   |   |   `-- binance.rs          # Adapter Binance REST & WebSocket
 |   |   `-- signal/
+|   |       |-- mod.rs              # Entrypoint modul sinyal
+|   |       |-- cooldown.rs         # Pengaturan cooldown sinyal
 |   |       `-- webhook.rs          # Worker pengiriman webhook HMAC & fallback JSONL
 |   `-- tests/
 |       `-- replay_parity.rs        # 13 unit & replay parity test
 |-- rt_bridge/
+|   |-- __init__.py                 # Penanda package Python
 |   |-- server.py                   # Endpoint /health dan /api/rt-signal (FastAPI)
+|   |-- router.py                   # Routing handler webhook
 |   |-- bridge.py                   # Orkestrasi AI Advisor, Telegram & jurnal
+|   |-- journal.py                  # Pencatatan jurnal sinyal
 |   |-- security.py                 # Verifikasi & signing HMAC-SHA256
 |   `-- test_rt_webhook.py          # 5 unit test keamanan & webhook
 |-- start_all.ps1                   # Skrip peluncur 1 klik (Python + Rust --release)
 |-- smoke_test.ps1                  # Skrip uji end-to-end dengan sinyal bertanda tangan HMAC
+|-- README.md                       # Dokumentasi proyek
 |-- .env.example                    # Template environment variable (aman untuk Git)
 `-- .gitignore                      # Memblokir .env, jurnal, log JSONL, dan target/
 ```
-
-*(Sesuaikan bagian struktur di atas bila ada modul tambahan di folder lokal kamu.)*
 
 ---
 

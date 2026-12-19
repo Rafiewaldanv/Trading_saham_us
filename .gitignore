@@ -1,0 +1,14 @@
+.env
+.env.local
+data/signal_journal.json
+rust-market-engine/signals_subgrade.jsonl
+rust-market-engine/signals_fallback.jsonl
+rust-market-engine/target/
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+rust-market-engine/signals_*.jsonl

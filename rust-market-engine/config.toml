@@ -1,0 +1,61 @@
+﻿# Konfigurasi Rust Market Engine (Fase 4: Binance + Alpaca IEX Dual-Feed)
+
+watchlist = [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "NVDA",
+    "AAPL",
+    "TSLA",
+    "MSFT",
+]
+
+# Periode Simple Moving Average (SMA) pada timeframe 15m
+ma_fast = 10
+ma_mid = 20
+ma_slow = 50
+
+# Periode Auto-Fibonacci pada candle harian tertutup (1D)
+fibo_minor_period = 25
+fibo_major_period = 90
+# Pilihan sumber titik swing: "wick" atau "body"
+fibo_source = "wick"
+
+# Parameter Volume & RSI14 (Wilder SMMA)
+volume_spike_threshold = 2.5
+volume_sma_period = 20
+rsi_period = 14
+rsi_overbought = 65.0
+
+# Ukuran sliding window di RAM
+daily_window_size = 90
+intraday_window_size = 200
+
+# Anti-spam cooldown per (symbol, event) dalam detik
+cooldown_secs = 300
+
+# Ambang minimum Confluence Score (Grade A >= 4) untuk dikirim ke AI Advisor
+min_confluence_score = 4
+
+# Konfigurasi Webhook ke Python IDX Pulse AI
+webhook_url = "http://127.0.0.1:8000/api/rt-signal"
+hmac_secret_env = "RT_WEBHOOK_SECRET"
+hmac_default_secret = "dev_secret_key_123"
+webhook_max_retries = 3
+webhook_timeout_ms = 3000
+
+# Penyimpanan JSONL lokal (fallback gagal kirim & jurnal sub-grade < 4)
+fallback_jsonl_path = "signals_fallback.jsonl"
+subgrade_jsonl_path = "signals_subgrade.jsonl"
+
+# Endpoint Binance Spot (Public Market Data)
+binance_rest_base_url = "https://data-api.binance.vision"
+binance_ws_base_url = "wss://data-stream.binance.vision:443"
+
+# Endpoint & Filter Sesi Saham AS (Alpaca IEX, 21:30-04:00 WIB / 09:30-16:00 ET)
+alpaca_api_key_env = "APCA_API_KEY_ID"
+alpaca_api_secret_env = "APCA_API_SECRET_KEY"
+alpaca_rest_base_url = "https://data.alpaca.markets"
+alpaca_ws_url = "wss://stream.data.alpaca.markets/v2/iex"
+alpaca_feed = "iex"
+opening_bell_hold_mins = 15
